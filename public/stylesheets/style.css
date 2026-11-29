@@ -4,29 +4,86 @@ body {
     background-color: #f4f6f9;
     color: #263238;
     margin: 0;
-    padding: 0;
 }
 
-/* Main content */
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 25px;
+/* Navigation bar */
+.tasktrack-navbar {
+    background: linear-gradient(90deg, #172554, #2563eb);
+    padding: 15px 0;
+}
+
+.tasktrack-navbar .navbar-brand {
+    font-size: 24px;
+    letter-spacing: 0.5px;
+}
+
+.tasktrack-navbar .nav-link {
+    color: #ffffff;
+    margin-left: 15px;
+}
+
+.tasktrack-navbar .nav-link:hover {
+    color: #bfdbfe;
+}
+
+/* Main page content */
+.page-container {
+    min-height: 75vh;
+    padding-top: 35px;
+    padding-bottom: 45px;
 }
 
 /* Headings */
 h1 {
     color: #1e293b;
     margin-bottom: 20px;
+    font-weight: 700;
 }
 
 h2 {
     color: #334155;
 }
 
+/* Cards */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.card-body {
+    padding: 25px;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 6px;
+    padding: 9px 16px;
+}
+
+/* Form inputs */
+.form-control,
+.form-select {
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+/* Footer */
+.tasktrack-footer {
+    background-color: #172554;
+    color: #ffffff;
+    padding: 25px 0;
+    margin-top: 30px;
+}
+
 /* Links */
 a {
-    color: #2563eb;
     text-decoration: none;
 }
 
@@ -34,29 +91,18 @@ a:hover {
     text-decoration: underline;
 }
 
-/* Buttons */
-button {
-    cursor: pointer;
-    padding: 10px 16px;
-    border: none;
-    border-radius: 6px;
-}
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .page-container {
+        padding-top: 25px;
+        padding-bottom: 30px;
+    }
 
-/* Form inputs */
-input,
-textarea,
-select {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    margin-bottom: 15px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    box-sizing: border-box;
-}
+    .tasktrack-navbar .nav-link {
+        margin-left: 0;
+    }
 
-/* Text area */
-textarea {
-    min-height: 120px;
-    resize: vertical;
+    .btn {
+        margin-bottom: 5px;
+    }
 }

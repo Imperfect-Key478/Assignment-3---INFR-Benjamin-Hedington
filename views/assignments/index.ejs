@@ -18,8 +18,29 @@
 
                 <p><strong>Course:</strong> <%= assignment.course %></p>
                 <p><strong>Due:</strong> <%= assignment.dueDate.toDateString() %></p>
-                <p><strong>Priority:</strong> <%= assignment.priority %></p>
-                <p><strong>Status:</strong> <%= assignment.status %></p>
+                <p>
+    <strong>Priority:</strong>
+
+    <% if (assignment.priority === 'High') { %>
+        <span class="badge bg-danger">High</span>
+    <% } else if (assignment.priority === 'Medium') { %>
+        <span class="badge bg-warning text-dark">Medium</span>
+    <% } else { %>
+        <span class="badge bg-success">Low</span>
+    <% } %>
+</p>
+
+<p>
+    <strong>Status:</strong>
+
+    <% if (assignment.status === 'Completed') { %>
+        <span class="badge bg-success">Completed</span>
+    <% } else if (assignment.status === 'In Progress') { %>
+        <span class="badge bg-primary">In Progress</span>
+    <% } else { %>
+        <span class="badge bg-secondary">Not Started</span>
+    <% } %>
+</p>
 
                 <a href="/assignments/<%= assignment._id %>" class="btn btn-outline-primary">
                     View Details

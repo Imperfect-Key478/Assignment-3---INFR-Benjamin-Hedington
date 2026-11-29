@@ -1,11 +1,56 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
-</html>
+<%- include('partials/header') %>
+
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold">Welcome to TaskTrack</h1>
+
+    <a href="/assignments" class="btn btn-primary btn-lg me-2">
+        View Assignments
+    </a>
+
+    <a href="/assignments/new" class="btn btn-outline-primary btn-lg">
+        Add Assignment
+    </a>
+</div>
+
+<hr>
+
+<h2 class="text-center mt-4 mb-4">Your Assignment Overview</h2>
+
+<div class="row text-center">
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3 class="text-primary display-5 fw-bold">
+                    <%= totalAssignments %>
+                </h3>
+                <p class="text-muted mb-0">Total Assignments</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3 class="text-primary display-5 fw-bold">
+                    <%= inProgress %>
+                </h3>
+                <p class="text-muted mb-0">In Progress</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h3 class="text-success display-5 fw-bold">
+                    <%= completed %>
+                </h3>
+                <p class="text-muted mb-0">Completed</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>
