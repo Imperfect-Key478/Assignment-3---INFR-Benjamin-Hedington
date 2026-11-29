@@ -1,0 +1,19 @@
+<h1>Assignment Details</h1>
+
+<h2><%= assignment.title %></h2>
+
+<p><strong>Course:</strong> <%= assignment.course %></p>
+
+<p><strong>Description:</strong> <%= assignment.description %></p>
+
+<p><strong>Due Date:</strong> <%= assignment.dueDate.toDateString() %></p>
+
+<p><strong>Priority:</strong> <%= assignment.priority %></p>
+
+<p><strong>Status:</strong> <%= assignment.status %></p>
+
+<a href="/assignments">Back to Assignments</a>
+
+<a href="/assignments/<%= assignment._id %>/edit">Edit Assignment</a>
+
+<a href="/assignments/<%= assignment._id %>/delete">Delete Assignment</a>
