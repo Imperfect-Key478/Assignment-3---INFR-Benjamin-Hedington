@@ -1,0 +1,13 @@
+<h1>Delete Assignment</h1>
+
+<p>Are you sure you want to delete this assignment?</p>
+
+<h2><%= assignment.title %></h2>
+
+<p>Course: <%= assignment.course %></p>
+
+<form action="/assignments/<%= assignment._id %>/delete" method="POST">
+    <button type="submit">Confirm Delete</button>
+</form>
+
+<a href="/assignments/<%= assignment._id %>">Cancel</a>

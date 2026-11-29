@@ -1,8 +1,62 @@
+/* General page styling */
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    color: #263238;
+    margin: 0;
+    padding: 0;
 }
 
+/* Main content */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+/* Headings */
+h1 {
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #334155;
+}
+
+/* Links */
 a {
-  color: #00B7FF;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+}
+
+/* Form inputs */
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+/* Text area */
+textarea {
+    min-height: 120px;
+    resize: vertical;
 }

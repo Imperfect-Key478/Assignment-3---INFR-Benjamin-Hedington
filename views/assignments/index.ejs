@@ -1,18 +1,32 @@
+<%- include('../partials/header') %>
+
 <h1>Assignment Directory</h1>
 
 <p>TaskTrack - Student Assignment Planner</p>
 
+<a href="/assignments/new" class="btn btn-primary mb-4">Add New Assignment</a>
+
 <% if (assignments.length === 0) { %>
-    <p>No assignments have been added yet.</p>
+    <div class="alert alert-info">
+        No assignments have been added yet.
+    </div>
 <% } else { %>
     <% assignments.forEach(function(assignment) { %>
-        <div>
-            <h2><%= assignment.title %></h2>
-            <p>Course: <%= assignment.course %></p>
-            <p>Due: <%= assignment.dueDate.toDateString() %></p>
-            <p>Priority: <%= assignment.priority %></p>
-            <p>Status: <%= assignment.status %></p>
-            <a href="/assignments/<%= assignment._id %>">View Details</a>
+        <div class="card mb-3">
+            <div class="card-body">
+                <h2 class="card-title"><%= assignment.title %></h2>
+
+                <p><strong>Course:</strong> <%= assignment.course %></p>
+                <p><strong>Due:</strong> <%= assignment.dueDate.toDateString() %></p>
+                <p><strong>Priority:</strong> <%= assignment.priority %></p>
+                <p><strong>Status:</strong> <%= assignment.status %></p>
+
+                <a href="/assignments/<%= assignment._id %>" class="btn btn-outline-primary">
+                    View Details
+                </a>
+            </div>
         </div>
     <% }); %>
 <% } %>
+
+<%- include('../partials/footer') %>
