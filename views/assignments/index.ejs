@@ -1,0 +1,17 @@
+<h1>Assignment Directory</h1>
+
+<p>TaskTrack - Student Assignment Planner</p>
+
+<% if (assignments.length === 0) { %>
+    <p>No assignments have been added yet.</p>
+<% } else { %>
+    <% assignments.forEach(function(assignment) { %>
+        <div>
+            <h2><%= assignment.title %></h2>
+            <p>Course: <%= assignment.course %></p>
+            <p>Due: <%= assignment.dueDate.toDateString() %></p>
+            <p>Priority: <%= assignment.priority %></p>
+            <p>Status: <%= assignment.status %></p>
+        </div>
+    <% }); %>
+<% } %>
