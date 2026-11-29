@@ -1,13 +1,39 @@
+<%- include('../partials/header') %>
+
 <h1>Delete Assignment</h1>
 
-<p>Are you sure you want to delete this assignment?</p>
+<div class="card border-danger">
+    <div class="card-body">
 
-<h2><%= assignment.title %></h2>
+        <h2 class="card-title">Are you sure?</h2>
 
-<p>Course: <%= assignment.course %></p>
+        <p>
+            You are about to delete the following assignment:
+        </p>
 
-<form action="/assignments/<%= assignment._id %>/delete" method="POST">
-    <button type="submit">Confirm Delete</button>
-</form>
+        <div class="alert alert-warning">
+            <strong><%= assignment.title %></strong>
+            <br>
+            Course: <%= assignment.course %>
+            <br>
+            Due Date: <%= assignment.dueDate.toDateString() %>
+        </div>
 
-<a href="/assignments/<%= assignment._id %>">Cancel</a>
+        <p>This action cannot be undone.</p>
+
+        <form action="/assignments/<%= assignment._id %>/delete" method="POST">
+
+            <button type="submit" class="btn btn-danger">
+                Yes, Delete Assignment
+            </button>
+
+            <a href="/assignments/<%= assignment._id %>" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

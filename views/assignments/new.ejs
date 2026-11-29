@@ -1,47 +1,56 @@
+<%- include('../partials/header') %>
+
 <h1>Add New Assignment</h1>
 
-<form action="/assignments" method="POST">
+<p class="text-muted">Enter the details for your new assignment below.</p>
 
-    <div>
-        <label for="title">Assignment Title</label>
-        <input type="text" id="title" name="title" required>
+<div class="card">
+    <div class="card-body">
+        <form action="/assignments" method="POST">
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Assignment Title</label>
+                <input type="text" id="title" name="title" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="course" class="form-label">Course</label>
+                <input type="text" id="course" name="course" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea id="description" name="description" class="form-control" rows="4" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="dueDate" class="form-label">Due Date</label>
+                <input type="date" id="dueDate" name="dueDate" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="priority" class="form-label">Priority</label>
+                <select id="priority" name="priority" class="form-select" required>
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="status" class="form-label">Status</label>
+                <select id="status" name="status" class="form-select" required>
+                    <option value="Not Started" selected>Not Started</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Create Assignment</button>
+            <a href="/assignments" class="btn btn-secondary">Cancel</a>
+
+        </form>
     </div>
+</div>
 
-    <div>
-        <label for="course">Course Name</label>
-        <input type="text" id="course" name="course" required>
-    </div>
-
-    <div>
-        <label for="description">Description</label>
-        <textarea id="description" name="description" required></textarea>
-    </div>
-
-    <div>
-        <label for="dueDate">Due Date</label>
-        <input type="date" id="dueDate" name="dueDate" required>
-    </div>
-
-    <div>
-        <label for="priority">Priority</label>
-        <select id="priority" name="priority">
-            <option value="Low">Low</option>
-            <option value="Medium" selected>Medium</option>
-            <option value="High">High</option>
-        </select>
-    </div>
-
-    <div>
-        <label for="status">Status</label>
-        <select id="status" name="status">
-            <option value="Not Started">Not Started</option>
-            <option value="In Progress">In Progress</option>
-            <option value="Completed">Completed</option>
-        </select>
-    </div>
-
-    <button type="submit">Create Assignment</button>
-
-</form>
-
-<a href="/assignments">Back to Assignments</a>
+<%- include('../partials/footer') %>

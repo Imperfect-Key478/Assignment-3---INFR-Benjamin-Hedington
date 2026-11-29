@@ -1,19 +1,40 @@
+<%- include('../partials/header') %>
+
 <h1>Assignment Details</h1>
 
-<h2><%= assignment.title %></h2>
+<div class="card">
+    <div class="card-body">
 
-<p><strong>Course:</strong> <%= assignment.course %></p>
+        <h2 class="card-title"><%= assignment.title %></h2>
 
-<p><strong>Description:</strong> <%= assignment.description %></p>
+        <hr>
 
-<p><strong>Due Date:</strong> <%= assignment.dueDate.toDateString() %></p>
+        <p><strong>Course:</strong> <%= assignment.course %></p>
 
-<p><strong>Priority:</strong> <%= assignment.priority %></p>
+        <p><strong>Description:</strong></p>
+        <p><%= assignment.description %></p>
 
-<p><strong>Status:</strong> <%= assignment.status %></p>
+        <p><strong>Due Date:</strong> <%= assignment.dueDate.toDateString() %></p>
 
-<a href="/assignments">Back to Assignments</a>
+        <p><strong>Priority:</strong> <%= assignment.priority %></p>
 
-<a href="/assignments/<%= assignment._id %>/edit">Edit Assignment</a>
+        <p><strong>Status:</strong> <%= assignment.status %></p>
 
-<a href="/assignments/<%= assignment._id %>/delete">Delete Assignment</a>
+        <hr>
+
+        <a href="/assignments/<%= assignment._id %>/edit" class="btn btn-primary">
+            Edit Assignment
+        </a>
+
+        <a href="/assignments/<%= assignment._id %>/delete" class="btn btn-danger">
+            Delete Assignment
+        </a>
+
+        <a href="/assignments" class="btn btn-secondary">
+            Back to Assignments
+        </a>
+
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
